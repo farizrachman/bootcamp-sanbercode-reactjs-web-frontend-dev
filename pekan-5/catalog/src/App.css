@@ -32,82 +32,85 @@
 }
 
 .content {
-	width: 200px;
-	height: 300px;
-  }
+  width: 200px;
+  height: 300px;
+}
 
 .catalog img {
-	border-radius: 15px;
-   height: 100%;
-   width: 100%;
+  border-radius: 15px;
+  /* height: 100%; */
+  /* width: 100%; */
+  max-width: 100%;
+  object-fit: cover;
+  /* max-height: 100%; */
   display: block;
   object-fit: contain; /* Added */
 }
 
 .catalog .stock {
-	color: blue;
+  color: blue;
 }
 
 .form {
-    border: 2px solid black;
-    border-radius: 12px;
-    margin: auto;
-    margin-top: 65px;
-    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+  border: 2px solid black;
+  border-radius: 12px;
+  margin: auto;
+  margin-top: 65px;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
 
-    padding: 20px;
-    width: 550px;
+  padding: 20px;
+  width: 550px;
 }
 
 label {
-	display: inline;
+  display: inline;
 }
 
-input[type=text],
-input[type=password],
-input[type=date], 
-input[type=number] {
-    width: 100%;
-    padding: 5px 8px;
-    margin: 8px 0;
-    box-sizing: border-box;
+input[type="text"],
+input[type="password"],
+input[type="date"],
+input[type="number"] {
+  width: 100%;
+  padding: 5px 8px;
+  margin: 8px 0;
+  box-sizing: border-box;
 }
 
 label {
-	padding: 12px 12px 12px 0;
+  padding: 12px 12px 12px 0;
   display: inline-block;
 }
 
 select {
-    width: 100%;
-    padding: 5px 8px;
-    margin: 8px 0;
-    box-sizing: border-box;
-    /* background-color: #222428; */
-    /* color: white; */
+  width: 100%;
+  padding: 5px 8px;
+  margin: 8px 0;
+  box-sizing: border-box;
+  /* background-color: #222428; */
+  /* color: white; */
 }
 
-input[type=radio],
-input[type=checkbox] {
-    /* display: inline; */
-    padding: 5px 8px;
-    margin: 8px 0;
-    box-sizing: border-box;
+input[type="radio"],
+input[type="checkbox"] {
+  /* display: inline; */
+  padding: 5px 8px;
+  margin: 8px 0;
+  box-sizing: border-box;
 }
 
 .button {
-	margin: 0;
+  margin: 0;
 }
 
 button {
-	border: 1px solid black;
-    border-radius: 15px;
-    text-align: center;
-	font-weight: bold;
-    background-color: #AEDCE2;
-    color: black;
-    /* width: 100%; */
-    padding: 10px;
-    margin: 8px 0;
-    box-sizing: border-box;
+  border: 1px solid black;
+  border-radius: 15px;
+  text-align: center;
+  font-weight: bold;
+  background-color: #aedce2;
+  color: black;
+  /* width: 100%; */
+  padding: 10px;
+  margin: 8px 0;
+  box-sizing: border-box;
 }

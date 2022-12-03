@@ -2,12 +2,17 @@ import React from "react";
 // import axios from "axios"
 
 const Product = (props) => {
+    // console.log(props);
     return (
         <div class="catalog">
             <div class="content">
-                <p class=""><img src={props.image_url} alt={props.nama} /></p>
+                <p><img src={props.image_url} alt={props.nama} /></p>
                 <h2 >{props.nama}</h2>
-                <p>{props.is_diskon} == true ? <p>{props.harga_diskon}</p> : <p class="title">{props.harga}</p></p>
+                { 
+                    (props.is_diskon == 'true')
+                        ? <p>Rp. {props.harga_diskon}</p>
+                        : <p>Rp. {props.harga}</p>
+                }
                 <p class="stock">Stock: {props.stock}</p>
             </div>
         </div>

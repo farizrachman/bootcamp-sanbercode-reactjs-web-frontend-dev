@@ -25,7 +25,8 @@ function App() {
 	return (
     <>
 		{/* <div className="container"> */}
-			<Form fetchData={fetchData} />
+			<Form />
+			{/* <Form fetchData={fetchData} /> */}
       <ProductContainer/>
 		{/* </div> */}
     </>

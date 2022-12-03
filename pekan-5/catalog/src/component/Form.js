@@ -1,50 +1,53 @@
-import axios from "axios";
 import React, { useState } from "react";
+import axios from "axios";
 
 const Form = ({ fetchData }) => {
-  const [view, setView] = useState(false);
-  // const [show, setShow] = useState(false);
   const [input, setInput] = useState({
     nama: "",
     harga: 0,
-    is_diskon: 0,
+    is_diskon: false,
     harga_diskon: 0,
     stock: "",
     img: "",
   });
 
+  
+  const [view, setView] = useState(false);
+
+  // const diskon = () => {
+  //   setView(!view);
+  //   setInput({ ...input, is_diskon: !input.is_diskon })
+  // }
+
   const handleChange = e => {
-    setInput({ ...input, [e.target.nama]: e.target.value });
+    setInput({ ...input, [e.target.name]: e.target.value });
     console.log(setInput);
   }
 
   const handleSubmit = async () => {
+    console.log(input);
     try {
       const response = await axios.post("https://arhandev.xyz/public/api/products", {
-        image_url: input.img,
         nama: input.nama,
         harga: input.harga,
-        is_diskon: input.is_diskon,
         harga_diskon: input.harga_diskon,
+        is_diskon: input.is_diskon,
+        image_url: input.img,
         stock: input.stock,
       });
-      alert("Data Berhasil diinput");
-      fetchData();
       console.log(response);
+      alert("Data Berhasil di input");
+      fetchData();      
     } catch (error) {
-      alert("Data Gagal diinput, silahkan cobalagi");
+      alert("Data Gagal di input, silahkan cobalagi");
     }
   };
 
-  // const diskonAktif = () => {
-  //   setShow(!show);
-  //   setInput({ ...input, is_diskon: !input.is_diskon })
-  // }
 
   return (
     <div className="form">
       <h2>Membuat Product</h2>
-      <form class="product">
+      <div class="product">
         <div class="field">
           <label>Nama: </label>
           <input type="text" onChange={handleChange} placeholder="Masukan nama barang" name="nama" />
@@ -70,9 +73,9 @@ const Form = ({ fetchData }) => {
           <input type="text" onChange={handleChange} placeholder="Masukan link gambar barang" name="img" />
         </div>
         <div class="button">
-          <button onClick={handleSubmit} type="submit">Create</button>
+          <button onClick={handleSubmit} type="button">Create</button>
         </div>
-      </form>
+      </div>
     </div>
   );
 
