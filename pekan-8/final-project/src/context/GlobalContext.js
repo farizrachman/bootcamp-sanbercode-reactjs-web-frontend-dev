@@ -12,7 +12,7 @@ export const GlobalProvider = ({ children }) => {
     const fetchProducts = async () => {
 		setLoading(true);
 		try {
-			const response = await axios.get('http://arhandev.xyz/public/api/products');
+			const response = await axios.get('https://arhandev.xyz/public/api/final/products');
 			setData(response.data.data);
 			setLoading(false);
 		} catch (error) {

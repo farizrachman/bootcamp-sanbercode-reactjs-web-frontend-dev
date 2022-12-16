@@ -2,6 +2,7 @@
 import React, { useContext, useEffect } from 'react';
 import Product from './Product';
 import { GlobalContext } from '../context/GlobalContext';
+import Loading from './Loading';
 
 function ProductContainer() {
 	const { data, fetchProducts, loading } = useContext(GlobalContext);
@@ -11,8 +12,8 @@ function ProductContainer() {
 	}, []);
 
 	return loading ? (
-		<div style={{ textAlign: 'center', fontSize: '40px', margin: '20px' }}>Loading.....</div>
-	) : (
+        <Loading />
+    ) : (
 		<div className="container">
 			<h1>Catalog Product</h1>
 			{data.map((item, index) => {

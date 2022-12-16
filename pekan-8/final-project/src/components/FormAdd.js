@@ -6,7 +6,6 @@ import { Formik } from 'formik';
 import * as Yup from 'yup';
 import Loading from './Loading';
 
-// const validationSchema = Yup.object({
 const validationSchema = Yup.object({
 	nama: Yup.string().required('Nama barang wajib diisi'),
 	harga: Yup.number().typeError('Harga harus berupa angka').required('harga wajib diisi'),
@@ -17,7 +16,6 @@ const validationSchema = Yup.object({
 
 function FormAdd() {
 	const { loading, setLoading } = useContext(GlobalContext);
-	// const [loading, setLoading] = useState(false);
 	const [hasPromo, setHasPromo] = useState(false);
 
 	const navigate = useNavigate();
@@ -40,10 +38,6 @@ function FormAdd() {
 		image_url: '',
 	});
 
-	// const onChangeCheckBox = (e) => {
-	// 	setHasPromo(e.target.checked);
-	// };
-
 	const onChangeInput = event => {
 		setInput({ ...input, [event.target.name]: event.target.value });
 		if (event.target.name == !"is_diskon") {
@@ -53,7 +47,6 @@ function FormAdd() {
 		}
 	};
 
-	// const onSubmit = async () => {
 	const onSubmit = async values => {
 		setLoading(true);
 		try {
