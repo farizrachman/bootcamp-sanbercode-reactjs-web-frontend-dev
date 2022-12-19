@@ -5,6 +5,7 @@ import { Formik } from 'formik';
 import * as Yup from 'yup';
 import Loading from './Loading';
 import { GlobalContext } from '../context/GlobalContext';
+import { Button, Checkbox, Form, Input } from 'antd';
 
 const validationSchema = Yup.object({
 	email: Yup.string().required('Email wajib diisi').email('Email tidak valid'),
@@ -39,61 +40,98 @@ function Login() {
 			setLoading(false);
 		}
 	};
+
+	const onFinish = (values) => {
+		console.log('Success:', values);
+	};
+	const onFinishFailed = (errorInfo) => {
+		console.log('Failed:', errorInfo);
+	};
+
+	const validateMessages = {
+		required: '${label} wajib isi!',
+		types: {
+			// email: '${label} ini bukan email yang valid!',
+			email: 'ini bukan ${label} yang valid!',
+			// number: '${label} is not a valid number!',
+		},
+		// number: {
+		// 	range: '${label} must be between ${min} and ${max}',
+		// },
+	};
+
 	return loading ? (
 		<Loading />
 	) : (
-		<div>
-			<div className="max-w-xl mx-auto border border-green-600 rounded-xl p-8 mt-16">
-				<h1 className="text-center mb-6 text-2xl font-bold">Login Form</h1>
-				<Formik onSubmit={onSubmit} initialValues={initialState} validationSchema={validationSchema}>
-					{params => {
-						return (
-							<form className="text-lg flex flex-col gap-2 items-center">
-								<div className="w-full grid grid-cols-3">
-									<label>Email:</label>
-									<input
-										className="col-span-2 border rounded-lg border-gray-400 py-0.5 px-2"
-										onChange={params.handleChange}
-										value={params.values.email}
-										onBlur={params.handleBlur}
-										type="text"
-										name="email"
-									/>
-									<div></div>
-									{params.touched.email && params.errors.email && (
-										<div className="error-message">{params.errors.email}</div>
-									)}
-								</div>
-								<div className="w-full grid grid-cols-3">
-									<label>Password:</label>
-									<input
-										className="col-span-2 border rounded-lg border-gray-400 py-0.5 px-2"
-										type="password"
-										onChange={params.handleChange}
-										value={params.values.password}
-										onBlur={params.handleBlur}
-										name="password"
-									/>
-									<div></div>
-									{params.touched.password && params.errors.password && (
-										<div className="error-message">{params.errors.password}</div>
-									)}
-								</div>
+		// <div>
+		<div className="w-full max-w-xl mx-auto border-2 border-gray-400 rounded-xl p-10 mt-16 bg-white">
+			{/* w-full max-w-lg mx-auto border-2 border-gray-400 rounded-xl p-10 bg-white */}
+			{/* <h1 className="text-left text-3xl font-bold mb-6">Login Form</h1> */}
+			<h1 className="text-center text-3xl font-bold mb-6">Login Form</h1>
+			<Formik onSubmit={onSubmit} initialValues={initialState} /*validationSchema={validationSchema}*/ validateMessages={validateMessages}>
+
+				{params => {
+					return (
+						<Form
+							autoComplete="off"
+							labelCol={{
+								span: 8,
+							}}
+							wrapperCol={{
+								span: 16,
+							}}
+						>
+							<Form.Item
+								label="Email"
+								name="email"
+								rules={[
+									{
+										required: true,
+										type: 'email',
+									},
+								]}
+							>
+								<Input placeholder="Masukan email" name="email" value={params.values.email} onChange={params.handleChange} />
+							</Form.Item>
+
+							<Form.Item
+								label="Password"
+								name="password"
+								rules={[
+									{
+										required: true,
+									},
+								]}
+							>
+								<Input.Password placeholder="Masukan password" name="password" value={params.values.password} />
+							</Form.Item>
+
+							<Form.Item
+								wrapperCol={{
+									offset: 8,
+									span: 16,
+								}}
+							>
+								{/* <Button type="primary" htmlType="submit" className="flex justify-center mt-6 bg-sky-700 py-2 px-10 rounded-lg text-white font-bold">
+									Login
+								</Button> */}
 								<button
-									// className="py-2 px-6 bg-green-600 rounded-lg text-white font-bold"
-									className={params.isValid && params.dirty ? 'button-submit' : 'button-disabled'}
+									className="bg-sky-700 py-2 px-10 rounded-lg text-white font-bold"
+									// className={params.isValid && params.dirty ? 'button-submit' : 'button-disabled'}
 									onClick={params.handleSubmit}
 									disabled={loading}
 									type="button"
 								>
 									{loading === true ? 'Loading...' : 'Login'}
 								</button>
-							</form>
-						);
-					}}
-				</Formik>
-			</div>
+
+							</Form.Item>
+						</Form>
+					);
+				}}
+			</Formik>
 		</div>
+		// </div>
 	);
 }
 

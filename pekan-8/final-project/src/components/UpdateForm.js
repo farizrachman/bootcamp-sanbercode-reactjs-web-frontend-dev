@@ -21,6 +21,15 @@ function UpdateForm() {
   const { edit, setEdit, fetchProducts, loading, setLoading } = useContext(GlobalContext);
   const [loadingAll, setLoadingAll] = useState(false);
 
+  const initialState = {
+		nama: "",
+		harga: 0,
+		is_diskon: false,
+		harga_diskon: 0,
+		stock: 0,
+		image_url: '',
+	};
+  
   const [input, setInput] = useState({
     nama: "",
     harga: 0,
@@ -122,71 +131,107 @@ function UpdateForm() {
 
 
   return loading ? (
-		<Loading />
-	) : (
+    <Loading />
+  ) : (
     <div className="form">
       <h2 style={{ textAlign: 'center' }}>Mengupdate Product</h2>
-      <form className="form-input">
-        <div className="form-input-group">
-          <label>Nama:</label>
-          <input type="text" value={input.nama} onChange={onChangeInput} name="nama" placeholder="Masukkan nama barang" />
-        </div>
-        <div className="form-input-group">
-          <label>Harga:</label>
-          <input
-            type="number"
-            value={input.harga}
-            placeholder="Masukkan konten"
-            onChange={onChangeInput}
-            name="harga"
-          />
-        </div>
-        <div className="form-input-group">
-          <label>Aktifkan Diskon:</label>
-          <input
-            type="checkbox"
-            checked={hasPromo}
-            value={input.is_diskon}
-            onChange={onChangeCheckBox}
-            name="is_diskon"
-          />
-        </div>
-        {hasPromo && (
-          <div className="form-input-group">
-            <label>Harga Diskon:</label>
-            <input
-              type="number"
-              value={input.harga_diskon}
-              placeholder="Masukkan harga diskon"
-              onChange={onChangeInput}
-              name="harga_diskon" />
-          </div>
-        )}
-        <div className="form-input-group">
-          <label>Stock:</label>
-          <input
-            type="number"
-            value={input.stock}
-            onChange={onChangeInput}
-            name="stock"
-          />
-        </div>
-        <div className="form-input-group">
-          <label>Image Url:</label>
-          <input
-            type="text"
-            value={input.image_url}
-            placeholder="Masukkan link gambar"
-            onChange={onChangeInput}
-            name="image_url"
-          />
-        </div>
-        <div className="button-container">
-          <button onClick={onUpdate} disabled={loading} type="button">
-            {loading === true ? 'Loading...' : 'Update'}
-          </button>
-        </div>
-      </form>
+      <Formik onSubmit={onUpdate} initialValues={initialState} validationSchema={validationSchema}>
+        {params => {
+          return (
+            <form className="form-input">
+              <div className="form-input-group">
+                <label>Nama:</label>
+                <input
+                  type="text"
+                  value={input.nama}
+                  // onChange={onChangeInput} 
+                  onChange={params.handleChange}
+                  onBlur={params.handleBlur}
+                  name="nama"
+                  placeholder="Masukkan nama barang" />
+                <div></div>
+                {params.touched.nama && params.errors.nama && (
+                  <div className="error-message">{params.errors.nama}</div>
+                )}
+              </div>
+              <div className="form-input-group">
+                <label>Harga:</label>
+                <input
+                  type="number"
+                  value={input.harga}
+                  placeholder="Masukkan konten"
+                  onChange={params.handleChange}
+                  onBlur={params.handleBlur}
+                  name="harga"
+                />
+                <div></div>
+                {params.touched.harga && params.errors.harga && (
+                  <div className="error-message">{params.errors.harga}</div>
+                )}
+              </div>
+              <div className="form-input-group">
+                <label>Aktifkan Diskon:</label>
+                <input
+                  type="checkbox"
+                  checked={hasPromo}
+                  value={input.is_diskon}
+                  onChange={onChangeCheckBox}
+                  name="is_diskon"
+                />
+              </div>
+              {hasPromo && (
+                <div className="form-input-group">
+                  <label>Harga Diskon:</label>
+                  <input
+                    type="number"
+                    value={input.harga_diskon}
+                    placeholder="Masukkan harga diskon"
+                    onChange={onChangeInput}
+                    name="harga_diskon" />
+                </div>
+              )}
+              <div className="form-input-group">
+                <label>Stock:</label>
+                <input
+                  type="number"
+                  value={input.stock}
+                  onChange={params.handleChange}
+                  onBlur={params.handleBlur}
+                  name="stock"
+                />
+                <div></div>
+                {params.touched.stock && params.errors.stock && (
+                  <div className="error-message">{params.errors.stock}</div>
+                )}
+              </div>
+              <div className="form-input-group">
+                <label>Image Url:</label>
+                <input
+                  type="text"
+                  value={input.image_url}
+                  placeholder="Masukkan link gambar"
+                  onChange={params.handleChange}
+                  onBlur={params.handleBlur}
+                  name="image_url"
+                />
+                <div></div>
+                {params.touched.image_url && params.errors.image_url && (
+                  <div className="error-message">{params.errors.image_url}</div>
+                )}
+              </div>
+              <div className="button-container">
+                <button
+                  onClick={params.onUpdate}
+                  className={params.isValid && params.dirty ? 'button-submit' : 'button-disabled'}
+									disabled={loading}
+                  type="button">
+                  {loading === true ? 'Loading...' : 'Update'}
+                </button>
+              </div>
+            </form>
+          );
+        }}
+      </Formik>
     </div>
   )
 }
