@@ -10,6 +10,12 @@ import { Button, Checkbox, Form, Input } from 'antd';
 const validationSchema = Yup.object({
 	email: Yup.string().required('Email wajib diisi').email('Email tidak valid'),
 	password: Yup.string().required('Password wajib diisi'),
+	required: '${label} wajib isi!',
+		types: {
+			// email: '${label} ini bukan email yang valid!',
+			email: 'ini bukan ${label} yang valid!',
+			// number: '${label} is not a valid number!',
+		},
 });
 
 function Login() {
@@ -68,7 +74,9 @@ function Login() {
 			{/* w-full max-w-lg mx-auto border-2 border-gray-400 rounded-xl p-10 bg-white */}
 			{/* <h1 className="text-left text-3xl font-bold mb-6">Login Form</h1> */}
 			<h1 className="text-center text-3xl font-bold mb-6">Login Form</h1>
-			<Formik onSubmit={onSubmit} initialValues={initialState} /*validationSchema={validationSchema}*/ validateMessages={validateMessages}>
+			<Formik onSubmit={onSubmit} initialValues={initialState} 
+			// validationSchema={validationSchema} 
+			>
 
 				{params => {
 					return (
@@ -80,10 +88,11 @@ function Login() {
 							wrapperCol={{
 								span: 16,
 							}}
+							validateMessages={validateMessages}
 						>
 							<Form.Item
 								label="Email"
-								name="email"
+								// name="email"
 								rules={[
 									{
 										required: true,
@@ -91,19 +100,27 @@ function Login() {
 									},
 								]}
 							>
-								<Input placeholder="Masukan email" name="email" value={params.values.email} onChange={params.handleChange} />
+								<Input 
+								placeholder="Masukan email" 
+								name="email" 
+								value={params.values.email} 
+								onChange={params.handleChange} />
 							</Form.Item>
 
 							<Form.Item
 								label="Password"
-								name="password"
+								// name="password"
 								rules={[
 									{
 										required: true,
 									},
 								]}
 							>
-								<Input.Password placeholder="Masukan password" name="password" value={params.values.password} />
+								<Input.Password 
+								placeholder="Masukan password" 
+								name="password" 
+								value={params.values.password}
+								onChange={params.handleChange} />
 							</Form.Item>
 
 							<Form.Item
@@ -112,10 +129,14 @@ function Login() {
 									span: 16,
 								}}
 							>
-								{/* <Button type="primary" htmlType="submit" className="flex justify-center mt-6 bg-sky-700 py-2 px-10 rounded-lg text-white font-bold">
-									Login
-								</Button> */}
-								<button
+								<Button
+									type="primary"
+									htmlType="button"
+									onClick={params.handleSubmit}
+									className="flex justify-center mt-6 bg-sky-700 py-2 px-10 rounded-lg text-white font-bold">
+									{loading === true ? 'Loading...' : 'Login'}
+								</Button>
+								{/* <button
 									className="bg-sky-700 py-2 px-10 rounded-lg text-white font-bold"
 									// className={params.isValid && params.dirty ? 'button-submit' : 'button-disabled'}
 									onClick={params.handleSubmit}
@@ -123,7 +144,7 @@ function Login() {
 									type="button"
 								>
 									{loading === true ? 'Loading...' : 'Login'}
-								</button>
+								</button> */}
 
 							</Form.Item>
 						</Form>
