@@ -17,9 +17,9 @@ function ProductContainer() {
 		<Loading />
 	) : (
 		<Layout className="layout"
-			// style={{
-			// 	backgroundColor: '#F3FAFF',
-			// }}
+		// style={{
+		// 	backgroundColor: '#F3FAFF',
+		// }}
 		>
 			<Content
 				style={{
@@ -28,25 +28,35 @@ function ProductContainer() {
 				}}
 			>
 				<div className="my-12 w-10/12 mx-auto">
-					{/* <div className="container"> */}
-					{/* <h1 className="text-2xl font-bold">Catalog Product</h1> */}
 					<div className="flex justify-between">
-						<h1 className="text-3xl font-bold">Catalog Product</h1>
-						<a href="/products">
-							<button className="px-4 py-2 bg-primary bg-sky-500 border-primary text-lg border rounded-xl text-white">See More</button>
-						</a>
+						<h1 className="text-3xl font-bold">All Products</h1>
 					</div>
-					{data.map((item, index) => {
-						return <Product
-							nama={item.nama}
-							harga={item.harga}
-							harga_diskon={item.harga_diskon}
-							image_url={item.image_url}
-							stock={item.stock} is_diskon={item.is_diskon}
-						/>;
-					})}
-
-					{/* </div> */}
+					<div className="mx-6 grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mt-6 gap-6 items-stretch">
+						{data.map((item, index) => {
+							return <Product
+								id={item.id}
+								nama={item.nama}
+								harga={item.harga}
+								harga_diskon={item.harga_diskon}
+								image_url={item.image_url}
+								stock={item.stock} is_diskon={item.is_diskon}
+							/>;
+						})}
+						{/* {data.length === 0 ? (
+							<h3 className="text-2xl font-bold">Tidak ada product tersedia</h3>
+						) : (
+							data.map((item, index) => {
+								return <Product
+									id={item.id}
+									nama={item.nama}
+									harga={item.harga}
+									harga_diskon={item.harga_diskon}
+									image_url={item.image_url}
+									stock={item.stock} is_diskon={item.is_diskon}
+								/>;
+							})
+						)} */}
+					</div>
 				</div>
 			</Content>
 		</Layout>

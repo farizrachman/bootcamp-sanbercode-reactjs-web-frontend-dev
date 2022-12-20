@@ -65,10 +65,11 @@ function Navbar() {
 						<img src="../images/toko.png" className="w-24" alt="" />
 					</div>
 					<Link to="/">
-						<div className="hover:bg-sky-500">Home</div>
+						{/* <div className="hover:bg-sky-500 hover:text-gray-700 focus:text-gray-700 p-0">Home</div> */}
+						<div className="hover:text-gray-700 focus:text-gray-700 p-0 hover:border-b-4 border-blue-400">Home</div>
 					</Link>
 					<Link to="/products">
-						<div className="hover:bg-sky-500">Products</div>
+						<div className="hover:text-gray-700 focus:text-gray-700 p-0 hover:border-b-4 border-blue-400">Products</div>
 					</Link>
 				</nav>
 

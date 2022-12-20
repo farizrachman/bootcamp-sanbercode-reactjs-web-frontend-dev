@@ -1,9 +1,9 @@
 import React from 'react';
 import Navbar from '../components/Navbar';
-import ProductContainer from '../components/ProductContainer';
+import CardsContainer from '../components/CardsContainer';
 import Header from '../components/Header';
-import { Breadcrumb, Layout, Menu } from 'antd';
-const { Content } = Layout;
+// import { Breadcrumb, Layout, Menu } from 'antd';
+// const { Content } = Layout;
 
 
 function Home() {
@@ -12,7 +12,7 @@ function Home() {
             <Navbar />
             <Header />
             <div className="site-layout-content">
-                <ProductContainer />
+                <CardsContainer />
             </div>
         </div>
 

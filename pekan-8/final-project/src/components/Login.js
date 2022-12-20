@@ -5,18 +5,18 @@ import { Formik } from 'formik';
 import * as Yup from 'yup';
 import Loading from './Loading';
 import { GlobalContext } from '../context/GlobalContext';
-import { Button, Checkbox, Form, Input } from 'antd';
+import { Button, Form, Input } from 'antd';
 
-const validationSchema = Yup.object({
-	email: Yup.string().required('Email wajib diisi').email('Email tidak valid'),
-	password: Yup.string().required('Password wajib diisi'),
-	required: '${label} wajib isi!',
-		types: {
-			// email: '${label} ini bukan email yang valid!',
-			email: 'ini bukan ${label} yang valid!',
-			// number: '${label} is not a valid number!',
-		},
-});
+// const validationSchema = Yup.object({
+// 	// email: Yup.string().required('Email wajib diisi').email('Email tidak valid'),
+// 	// password: Yup.string().required('Password wajib diisi'),
+// 	// required: '${label} wajib isi!',
+// 	types: {
+// 		// email: '${label} ini bukan email yang valid!',
+// 		email: 'ini bukan ${label} yang valid!',
+// 		// number: '${label} is not a valid number!',
+// 	},
+// });
 
 function Login() {
 	const { loading, setLoading } = useContext(GlobalContext);
@@ -73,22 +73,30 @@ function Login() {
 		<div className="w-full max-w-xl mx-auto border-2 border-gray-400 rounded-xl p-10 mt-16 bg-white">
 			{/* w-full max-w-lg mx-auto border-2 border-gray-400 rounded-xl p-10 bg-white */}
 			{/* <h1 className="text-left text-3xl font-bold mb-6">Login Form</h1> */}
-			<h1 className="text-center text-3xl font-bold mb-6">Login Form</h1>
-			<Formik onSubmit={onSubmit} initialValues={initialState} 
+			<h1 className="text-left text-3xl font-bold mb-6">Login Form</h1>
+			<Formik
+				onSubmit={onSubmit}
+				initialValues={initialState}
 			// validationSchema={validationSchema} 
+			// validateMessages={validateMessages}
 			>
 
 				{params => {
 					return (
 						<Form
-							autoComplete="off"
+							layout="vertical"
 							labelCol={{
-								span: 8,
+								span: 10,
 							}}
 							wrapperCol={{
-								span: 16,
+								span: 25,
 							}}
-							validateMessages={validateMessages}
+							// onSubmit={onSubmit}
+							onSubmit={params.handleSubmit} 
+							onFinish={onFinish}
+							onFinishFailed={onFinishFailed}
+							autoComplete="off"
+						// validateMessages={validateMessages}
 						>
 							<Form.Item
 								label="Email"
@@ -96,15 +104,18 @@ function Login() {
 								rules={[
 									{
 										required: true,
-										type: 'email',
+										message: 'Email wajib isi!',
+										types: {
+											email: '${label} ini bukan email yang valid!',
+										},
 									},
 								]}
 							>
-								<Input 
-								placeholder="Masukan email" 
-								name="email" 
-								value={params.values.email} 
-								onChange={params.handleChange} />
+								<Input
+									placeholder="Masukan email"
+									name="email"
+									value={params.values.email}
+									onChange={params.handleChange} />
 							</Form.Item>
 
 							<Form.Item
@@ -113,14 +124,15 @@ function Login() {
 								rules={[
 									{
 										required: true,
+										message: 'Password wajib isi!',
 									},
 								]}
 							>
-								<Input.Password 
-								placeholder="Masukan password" 
-								name="password" 
-								value={params.values.password}
-								onChange={params.handleChange} />
+								<Input.Password
+									placeholder="Masukan password"
+									name="password"
+									value={params.values.password}
+									onChange={params.handleChange} />
 							</Form.Item>
 
 							<Form.Item
@@ -129,14 +141,14 @@ function Login() {
 									span: 16,
 								}}
 							>
-								<Button
-									type="primary"
+								{/* <Button
+									// type="primary"
 									htmlType="button"
 									onClick={params.handleSubmit}
 									className="flex justify-center mt-6 bg-sky-700 py-2 px-10 rounded-lg text-white font-bold">
 									{loading === true ? 'Loading...' : 'Login'}
-								</Button>
-								{/* <button
+								</Button> */}
+								<button
 									className="bg-sky-700 py-2 px-10 rounded-lg text-white font-bold"
 									// className={params.isValid && params.dirty ? 'button-submit' : 'button-disabled'}
 									onClick={params.handleSubmit}
@@ -144,7 +156,7 @@ function Login() {
 									type="button"
 								>
 									{loading === true ? 'Loading...' : 'Login'}
-								</button> */}
+								</button>
 
 							</Form.Item>
 						</Form>

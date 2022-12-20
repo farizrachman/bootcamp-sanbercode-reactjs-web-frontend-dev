@@ -4,16 +4,16 @@ import { GlobalContext } from '../context/GlobalContext';
 import { Link } from 'react-router-dom';
 import Loading from './Loading';
 import { Layout } from 'antd';
-import { Space, Table, Input } from 'antd';
+import { Space, Table, Input, Select } from 'antd';
 import { AudioOutlined } from '@ant-design/icons';
 
 function TableProduct() {
-  const { data, setEdit, fetchProducts, loading, setLoading } = useContext(GlobalContext);
+  const { data, setData, setEdit, fetchProducts, loading, setLoading } = useContext(GlobalContext);
   const { Content } = Layout;
 
   const [search, setSearch] = useState('');
   const [filterCategory, setFilterCategory] = useState('');
-  const [displayData, setDisplayData] = useState([]);
+  // const [displayData, setDisplayData] = useState([]);
   const [product, setProduct] = useState([]);
 
   const { Search } = Input;
@@ -48,28 +48,33 @@ function TableProduct() {
     setEdit(product);
   };
 
-  const fetchProductsAll = async () => {
-    setLoading(true);
-    try {
-      const response = await axios.get('https://arhandev.xyz/public/api/final/products', {
-        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
-      });
-      setProduct(response.data.data);
-      setDisplayData(response.data.data);
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setLoading(false);
-    }
-  };
+  // const fetchProductsAll = async () => {
+  //   setLoading(true);
+  //   try {
+  //     const response = await axios.get('https://arhandev.xyz/public/api/final/products', {
+  //       headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
+  //     });
+  //     setProduct(response.data.data);
+  //     setDisplayData(response.data.data);
+  //   } catch (error) {
+  //     console.log(error);
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
 
   const handleChange = event => {
     setSearch(event.target.value);
   };
 
   const handleChangeSelect = event => {
+    console.log(`selected ${event}`);
     setFilterCategory(event.target.value);
   };
+
+  // const handleChange = (value) => {
+  //   console.log(`selected ${value}`);
+  // };
 
   const onFilter = () => {
     let arrFilter = [...product];
@@ -80,20 +85,17 @@ function TableProduct() {
     if (search !== '') {
       arrFilter = arrFilter.filter(product => product.judul.toLowerCase().includes(search.toLowerCase()));
     }
-    setDisplayData(arrFilter);
+    setData(arrFilter);
   };
 
   const onReset = () => {
-    setDisplayData(product);
+    setData(product);
     setSearch('');
     setFilterCategory('');
   };
 
-
-
-
   useEffect(() => {
-    fetchProductsAll();
+    fetchProducts();
   }, [])
 
   const columns = [
@@ -158,19 +160,26 @@ function TableProduct() {
       key: 'action',
       render: (text, record, product) => {
         return (
-          <Space size="middle">
+          <div className="flex items-center gap-2">
 
             <Link to={`/edit/${record.id}`}>
-              <button style={{ backgroundColor: '#B97E11', border: '1px solid #B97E11', padding: '10px 15px', fontWeight: 'bold', color: 'white' }} className="btn btn-edit">Edit</button>
+              <button
+                // style={{ backgroundColor: '#B97E11', border: '1px solid #B97E11', padding: '10px 15px', fontWeight: 'bold', color: 'white' }}
+                className="py-2 px-4 border-2 border-yellow-400 bg-yellow-400 text-white font-bold rounded-lg">
+                Edit
+              </button>
             </Link> <span> </span>
-            <button style={{ backgroundColor: '#C52425', border: '1px solid #C52425', padding: '10px 15px', fontWeight: 'bold', color: 'white' }}
+            <button
+              // style={{ backgroundColor: '#C52425', border: '1px solid #C52425', padding: '10px 15px', fontWeight: 'bold', color: 'white' }}
               // onClick={() => handleDelete(record.id)} 
               onClick={() => {
                 handleDelete(record.id);
               }}
+              className="py-2 px-4 border-2 border-red-400 bg-red-400 text-white font-bold rounded-lg">
+              Delete
+            </button>
 
-              className="btn btn-delete">Delete</button>
-          </Space>
+          </div>
         );
       },
     },
@@ -190,7 +199,6 @@ function TableProduct() {
       create_by: product.user.name,
       // create_date: product.user.name,
       create_date: product.created_at,
-      // tags: ['nice', 'developer'],
     });
     // console.log(field);
   });
@@ -214,35 +222,61 @@ function TableProduct() {
               </Link>
             </a>
           </div>
-          <div className="mx-auto flex justify-end items-center gap-4 max-w-5xl mt-6 mb-4">
-            <select name="category" onChange={handleChangeSelect} value={filterCategory} id="" className="form-select appearance-none block px-3 py-1.5 text-base font-normal text-gray-700 bg-white bg-clip-padding bg-no-repeat border border-solid border-gray-300 rounded transition ease-in-out m-0 focus:text-gray-700 focus:bg-white focus:border-blue-600 focus:outline-none"
-            >
-              <option selected value="" disabled>Filter Kategori</option>
-              <option value="1">Teknologi</option>
-              <option value="2">Makanan</option>
-              <option value="3">Minuman</option>
-              <option value="4">Lainnya</option>
-            </select>
-            {/* <input
-              onChange={handleChange}
-              value={search}
-              name="search"
-              type="text"
-              className="border-2 border-gray-600"
-              placeholder="search..."
-            /> */}
-            <Space direction="vertical">
-              <Search
-                onChange={handleChange}
-                placeholder="Search..."
-                // onSearch={onSearch}
-                value={search}
-                name="search"
+          <div className="flex justify-end items-center gap-6 my-12">
+            <div>
+              {/* <select name="category" onChange={handleChangeSelect} value={filterCategory} id="" className="form-select appearance-none block px-3 py-1.5 text-base font-normal text-gray-700 bg-white bg-clip-padding bg-no-repeat border border-solid border-gray-300 rounded transition ease-in-out m-0 focus:text-gray-700 focus:bg-white focus:border-blue-600 focus:outline-none"
+              >
+                <option selected value="" disabled>Filter Kategori</option>
+                <option value="1">Teknologi</option>
+                <option value="2">Makanan</option>
+                <option value="3">Minuman</option>
+                <option value="4">Lainnya</option>
+              </select> */}
+              <Select
+                name="category" onChange={handleChangeSelect} value={filterCategory}
+                defaultValue="Filter Kategori"
                 style={{
-                  width: 200,
+                  width: 160,
                 }}
+                options={[
+                  {
+                    value: '',
+                    disabled: true,
+                    label: 'Filter Kategori',
+                  },
+                  {
+                    value: '1',
+                    label: 'Teknologi',
+                  },
+                  {
+                    value: '2',
+                    label: 'Makanan',
+                  },
+                  {
+                    value: '3',
+                    label: 'Minuman',
+                  },
+                  {
+                    value: '4',
+                    label: 'Lainnya',
+                  },
+                ]}
               />
-            </Space>
+            </div>
+            <div>
+              <Space direction="vertical">
+                <Search
+                  onChange={handleChange}
+                  placeholder="Search..."
+                  // onSearch={onSearch}
+                  value={search}
+                  name="search"
+                  style={{
+                    width: 270,
+                  }}
+                />
+              </Space>
+            </div>
             {/* <button onClick={onFilter} className="border px-4 py-2 bg-blue-200 rounded-md">
               Filter
             </button>
@@ -258,4 +292,4 @@ function TableProduct() {
   );
 }
 
-export default TableProduct
+export default TableProduct;
