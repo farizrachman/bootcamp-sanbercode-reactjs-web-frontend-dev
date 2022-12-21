@@ -48,9 +48,9 @@ function CardsContainer() {
 				<div className="my-12 w-10/12 mx-auto">
 					<div className="flex justify-between">
 						<h1 className="text-3xl font-bold">Catalog Product</h1>
-						<a href="/products">
+						{/* <a href="/products">
 							<button className="px-4 py-2 bg-primary bg-sky-700 border-sky-700 text-lg border rounded-xl text-white">See More</button>
-						</a>
+						</a> */}
 					</div>
 					<div className="mx-6 grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mt-6 gap-6 items-stretch">
 						{dataCard.length === 0 ? (
@@ -61,8 +61,10 @@ function CardsContainer() {
 								return <Cards
 									id={item.id}
 									nama={item.nama}
-									harga={item.harga}
-									harga_diskon={item.harga_diskon}
+									// harga={item.harga}
+									// harga_diskon={item.harga_diskon}
+									harga_display={item.harga_display}
+									harga_diskon_display={item.harga_diskon_display}
 									image_url={item.image_url}
 									stock={item.stock} is_diskon={item.is_diskon}
 								/>;

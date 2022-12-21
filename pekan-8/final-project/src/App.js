@@ -11,6 +11,7 @@ import RegisterPage from './pages/RegisterPage';
 import LoginPage from './pages/LoginPage';
 import { GlobalContext } from './context/GlobalContext';
 import ProtectedRoute from './wrapper/ProtectedRoute';
+import DetailPage from './pages/DetailPage';
 
 const router = createBrowserRouter([
   {
@@ -20,6 +21,10 @@ const router = createBrowserRouter([
   {
     path: '/products',
     element: <Products />,
+  },
+  {
+    path: '/product/:id',
+    element: <DetailPage />,
   },
   {
     path: '/register',
@@ -41,7 +46,7 @@ const router = createBrowserRouter([
         element: <CreateForm />,
       },
       {
-        path: '/edit/:id',
+        path: '/setting/:id',
         element: <UpdatePage />,
       },
     ],

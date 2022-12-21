@@ -6,12 +6,13 @@ function Product(props) {
 	const { Meta } = Card;
 
 	return (
-		<Link to={`/products/${props.id}`}>
+		<Link to={`/product/${props.id}`}>
 			<Card
 				bordered
 				hoverable
 				style={{
-					width: 320,
+					// width: 230,
+					height: 450,
 					overflow: 'hidden',
 				}}
 				cover={<img src={props.image_url} alt={props.nama}

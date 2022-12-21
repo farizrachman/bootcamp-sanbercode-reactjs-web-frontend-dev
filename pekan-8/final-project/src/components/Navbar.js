@@ -64,6 +64,7 @@ function Navbar() {
 					<div className="col-span-2 justify-self-center">
 						<img src="../images/toko.png" className="w-24" alt="" />
 					</div>
+					<div className="px-1"></div>
 					<Link to="/">
 						{/* <div className="hover:bg-sky-500 hover:text-gray-700 focus:text-gray-700 p-0">Home</div> */}
 						<div className="hover:text-gray-700 focus:text-gray-700 p-0 hover:border-b-4 border-blue-400">Home</div>
@@ -89,7 +90,7 @@ function Navbar() {
 						</Link>
 					</nav>
 				) : (
-					<Dropdown overlay={menu}>
+					<Dropdown overlay={menu} >
 						<ul>
 							<li>
 								<a onClick={(e) => e.preventDefault()}>
